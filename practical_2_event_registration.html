@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Fest Registration</title>
+</head>
+<body>
+  <main>
+    <h1>Register for Utsav 2026</h1>
+    <p>Join our college cultural fest for music, performances, games, and great food.</p>
+
+    <form action="#" method="get">
+      <fieldset>
+        <legend>Participant details</legend>
+
+        <p>
+          <label for="name">Full name:</label><br>
+          <input type="text" id="name" name="name" autocomplete="name" required>
+        </p>
+        <p>
+          <label for="email">Email address:</label><br>
+          <input type="email" id="email" name="email" autocomplete="email" required>
+        </p>
+        <p>
+          <label for="phone">Phone number:</label><br>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" pattern="[0-9+() -]{7,}" required>
+        </p>
+        <p>
+          <label for="dob">Date of birth:</label><br>
+          <input type="date" id="dob" name="dob" required>
+        </p>
+        <p>
+          <label for="category">Event category:</label><br>
+          <select id="category" name="category" required>
+            <option value="" selected disabled>Select a category</option>
+            <option value="music">Music</option>
+            <option value="dance">Dance</option>
+            <option value="arts">Arts and crafts</option>
+            <option value="games">Games</option>
+          </select>
+        </p>
+        <p>
+          <input type="checkbox" id="terms" name="terms" required>
+          <label for="terms">I agree to follow the event terms and conditions.</label>
+        </p>
+        <button type="submit">Submit registration</button>
+        <button type="reset">Reset form</button>
+      </fieldset>
+    </form>
+  </main>
+</body>
+</html>
