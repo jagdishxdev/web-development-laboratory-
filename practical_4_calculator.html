@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Calculator</title>
+  <style>
+    body { max-width: 560px; margin: 3rem auto; padding: 0 1rem; font-family: Arial, sans-serif; line-height: 1.5; }
+    label { display: block; margin-top: 1rem; }
+    input { width: 100%; max-width: 24rem; padding: 0.6rem; }
+    button { margin: 1rem 0.4rem 0 0; padding: 0.55rem 0.9rem; cursor: pointer; }
+    #result { font-weight: 700; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Interactive Simple Calculator</h1>
+    <label for="first-number">First number</label>
+    <input type="number" id="first-number" step="any" placeholder="Enter a number">
+    <label for="second-number">Second number</label>
+    <input type="number" id="second-number" step="any" placeholder="Enter a number">
+
+    <div>
+      <button type="button" data-operation="add">Add</button>
+      <button type="button" data-operation="subtract">Subtract</button>
+      <button type="button" data-operation="multiply">Multiply</button>
+      <button type="button" data-operation="divide">Divide</button>
+    </div>
+    <p id="result" aria-live="polite">Result will appear here.</p>
+  </main>
+
+  <script>
+    const firstInput = document.querySelector('#first-number');
+    const secondInput = document.querySelector('#second-number');
+    const result = document.querySelector('#result');
+
+    function readNumbers() {
+      if (firstInput.value === '' || secondInput.value === '') {
+        result.textContent = 'Please enter both numbers.';
+        return null;
+      }
+      return [Number(firstInput.value), Number(secondInput.value)];
+    }
+
+    function add(a, b) { return a + b; }
+    function subtract(a, b) { return a - b; }
+    function multiply(a, b) { return a * b; }
+    function divide(a, b) {
+      if (b === 0) return 'Cannot divide by zero.';
+      return a / b;
+    }
+
+    const calculations = { add, subtract, multiply, divide };
+    document.querySelectorAll('button[data-operation]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const numbers = readNumbers();
+        if (!numbers) return;
+        const answer = calculations[button.dataset.operation](numbers[0], numbers[1]);
+        result.textContent = `Result: ${answer}`;
+      });
+    });
+  </script>
+</body>
+</html>
